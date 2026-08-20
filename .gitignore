@@ -1,0 +1,4 @@
+audit_log.jsonl
+__pycache__/
+*.py[cod]
+*$py.class

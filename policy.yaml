@@ -1,0 +1,15 @@
+- id: block_bulk_delete
+  tool: db_delete
+  condition: "params['record_count'] > 100"
+  outcome: block
+  reason: "Bulk delete exceeds 100 record safety threshold"
+- id: hitl_external_email
+  tool: send_email
+  condition: "not params['to'].endswith('@company.com')"
+  outcome: require_hitl
+  reason: "Email recipient is outside the internal domain"
+- id: log_confidential_read
+  tool: read_file
+  condition: "'confidential' in params['path'].lower()"
+  outcome: log_and_allow
+  reason: "Read of a path containing 'confidential'"
